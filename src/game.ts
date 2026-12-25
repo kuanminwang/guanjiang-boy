@@ -20,6 +20,7 @@ import { TestMenuScene } from './scenes/TestMenuScene';
 import { TitleScene } from './scenes/TitleScene';
 import { WelcomeScene } from './scenes/WelcomeScene';
 import { WorldScene } from './scenes/WorldScene';
+import { initFullscreen } from './fullscreen';
 import { initSound } from './sound';
 import { state } from './state';
 import { RES, VIEW } from './ui';
@@ -37,5 +38,6 @@ const game = new Phaser.Game({
 });
 
 initSound(game);
+initFullscreen();
 
 if (import.meta.env.DEV) Object.assign(window, { __game: game, __state: state });

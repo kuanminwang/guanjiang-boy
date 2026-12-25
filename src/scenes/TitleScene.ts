@@ -1,5 +1,6 @@
 import { LANGS, lang, tr } from '../i18n';
 import Phaser from 'phaser';
+import { onScreenChange, onTap, screenLabel, screenMode, switchScreen } from '../fullscreen';
 import { isOn, music, sfx, toggle } from '../sound';
 import { canTest, hasSave, loadGame, startNew } from '../state';
 import { drawFrame, drawLabel } from '../frame';
@@ -67,6 +68,13 @@ export class TitleScene extends Phaser.Scene {
     fit(this.add.text(1154, 95, tr('語言：{0}', LANGS[lang()]), { ...TEXT, fontSize: '22px', color: INK.text }), 176).setOrigin(0.5);
     this.add.zone(1020, 72, 236, 46).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerdown', talk);
     this.input.keyboard!.on('keydown-L', (e: KeyboardEvent) => { if (!e.repeat) talk(); });
+    if (screenMode) {
+      drawLabel(this.add.graphics(), 1020, 126, 236, 46);
+      if (screenMode === 'full') keyLine(this, 1038, 149, [key('F')]);
+      const text = fit(this.add.text(screenMode === 'full' ? 1154 : 1138, 149, screenLabel(), { ...TEXT, fontSize: '22px', color: INK.text }), screenMode === 'full' ? 176 : 210).setOrigin(0.5);
+      onScreenChange(this, () => text.setText(screenLabel()));
+      onTap(this.add.zone(1020, 126, 236, 46).setOrigin(0).setInteractive({ useHandCursor: true }), switchScreen);
+    }
     const label = () => tr('音樂：{0}', isOn('music') ? tr('開') : tr('關'));
     const sound = fit(this.add.text(1154, 41, label(), { ...TEXT, fontSize: '22px', color: INK.text }), 176).setOrigin(0.5).setInteractive({ useHandCursor: true });
     const flip = () => { toggle('music'); sound.setText(label()); };

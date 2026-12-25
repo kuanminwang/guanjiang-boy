@@ -1,5 +1,6 @@
 import { LANGS, lang, tr } from '../i18n';
 import Phaser from 'phaser';
+import { onScreenChange, onTap, screenLabel, screenMode, switchScreen } from '../fullscreen';
 import { isOn, sfx, toggle } from '../sound';
 import { isTesting, state } from '../state';
 import { atLeast } from '../systems/story';
@@ -26,14 +27,19 @@ export class PauseScene extends Phaser.Scene {
       { label: () => tr('音樂：{0}', isOn('music') ? tr('開') : tr('關')), run: flip('music') },
       { label: () => tr('音效：{0}', isOn('effects') ? tr('開') : tr('關')), run: flip('effects') },
       { label: () => tr('語言：{0}', LANGS[lang()]), run: () => { this.scene.start('language', { from: 'pause' }); } },
+      ...(screenMode ? [{ label: screenLabel, run: switchScreen }] : []),
       { label: () => tr('離開遊戲，回到封面'), run: () => { this.scene.stop('world'); this.scene.start('title'); } },
     ];
     let cursor = 0;
-    const highlight = addHighlight(this, 460, 54).setX(cx);
-    const texts = items.map((item, i) => text(196 + i * 60, 36).setInteractive({ useHandCursor: true })
-      .on('pointerover', () => { cursor = i; show(); }).on('pointerdown', () => item.run()));
+    const highlight = addHighlight(this, 460, 50).setX(cx), gap = Math.min(60, 366 / (items.length - 1));
+    const texts = items.map((item, i) => {
+      const t = text(196 + i * gap, 36).setInteractive({ useHandCursor: true }).on('pointerover', () => { cursor = i; show(); });
+      if (item.run === switchScreen) onTap(t, switchScreen); else t.on('pointerdown', () => item.run());
+      return t;
+    });
     const show = () => { highlight.setY(texts[cursor].y); texts.forEach((t, i) => t.setText(i === cursor ? `▶ ${items[i].label()}` : items[i].label()).setColor(i === cursor ? INK.gold : INK.text)); };
     show();
+    onScreenChange(this, show);
     const kb = this.input.keyboard!;
     const bind = (keys: string[], fn: () => void) => keys.forEach((k) => kb.on(`keydown-${k}`, (e: KeyboardEvent) => { if (!e.repeat) fn(); }));
     const move = (d: number) => { cursor = (cursor + d + items.length) % items.length; sfx('select'); show(); };

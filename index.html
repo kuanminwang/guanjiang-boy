@@ -4,7 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>官將少年：夜行鎮煞</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" href="/icons/icon-48.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0b0d18" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="官將少年" />
     <style>
       html, body { margin: 0; height: 100%; background: #0b0d18; overflow: hidden; }
       body { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
@@ -22,6 +29,9 @@
       .name-form input { width: 100%; box-sizing: border-box; padding: .3em; font: inherit; font-size: 1.2em; text-align: center; color: #1c1826; background: #f6f1e4; border: .08em solid #c39a61; border-radius: .15em; }
       .name-form p { margin: 0; font-size: .75em; color: #cdb9a0; }
       .name-form button { font: inherit; padding: .3em 1.2em; color: #3a2310; font-weight: bold; background: linear-gradient(#ecd08a, #cfa64f); border: .06em solid #6b4a1c; border-radius: .3em; cursor: pointer; }
+      .home-guide { position: fixed; inset: 0; z-index: 8; background: #0b0d18aa; font-size: clamp(14px, 4.4vmin, 28px); }
+      .home-guide .name-form { left: 50%; top: 50%; width: min(26em, 92vw); }
+      .home-guide p { font-size: .9em; line-height: 1.6; color: #f8dfae; }
       .name-form :focus-visible { outline: .12em solid #ffd75a; outline-offset: .1em; }
     </style>
   </head>
