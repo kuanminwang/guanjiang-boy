@@ -1247,5 +1247,8 @@
  "全螢幕：{0}": "Vollbild: {0}",
  "用 Safari 開啟這一頁，點「分享」按鈕，再選「加入主畫面」。之後從圖示打開，就是全螢幕。": "Öffne diese Seite in Safari, tippe auf „Teilen“ und wähle „Zum Home-Bildschirm“. Über das Symbol startet das Spiel im Vollbild.",
  "從圖示打開會另外存進度，建議一開始就先加入。": "Über das Symbol wird ein eigener Spielstand gespeichert. Füge es am besten gleich zu Beginn hinzu.",
- "知道了": "Verstanden"
+ "知道了": "Verstanden",
+ "自動奔跑：{0}": "Immer rennen: {0}",
+ " 奔跑　": " Rennen  ",
+ " 走路　": " Gehen  "
 }

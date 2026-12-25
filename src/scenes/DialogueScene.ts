@@ -3,7 +3,8 @@ import characters from '../data/characters.json';
 import { sfx } from '../sound';
 import { state } from '../state';
 import { withName } from '../systems/name';
-import { Dialogue, NARRATOR, type DialogueView, type Line } from '../systems/dialogue';
+import { readingSpeed } from '../i18n';
+import { Dialogue, NARRATOR, spokenLength, type DialogueView, type Line } from '../systems/dialogue';
 import { PLATE_RED, drawFrame, drawLabel } from '../frame';
 import { INK, TEXT, VIEW, addHighlight, fit, typeset, uiCamera } from '../ui';
 
@@ -19,8 +20,10 @@ export class DialogueScene extends Phaser.Scene {
   private nameText!: Phaser.GameObjects.Text;
   private body!: Phaser.GameObjects.Text;
   private arrow!: Phaser.GameObjects.Text;
-  /** 目前這句排好換行後的樣子 */
-  private line = { full: '', laid: '' };
+  /** 目前顯示的這句 */
+  private line = '';
+  /** 正在慢慢說的句子；說完就是 null */
+  private telling: { laid: string; ms: number } | null = null;
   private speaker = '';
   private rightId: string | null = null;
   private leftPose = 'boy';
@@ -36,7 +39,8 @@ export class DialogueScene extends Phaser.Scene {
     this.solo = solo;
     this.dialogue = new Dialogue(raw.map((l) => ({ ...l, text: withName(l.text, state.name) })));
     this.speaker = '';
-    this.line = { full: '', laid: '' };
+    this.line = '';
+    this.telling = null;
     this.choosing = false;
     this.cursor = 0;
     this.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0b0d18, 0.45).setOrigin(0).setDepth(-2);
@@ -58,6 +62,7 @@ export class DialogueScene extends Phaser.Scene {
     const next = () => {
       sfx('select', 0.35);
       if (this.choosing) { close(this.cursor); return; }
+      if (this.telling) { this.body.setText(this.telling.laid); this.telling = null; return; }
       if (this.dialogue.advance()) return;
       if (choices) { this.showChoices(choices, close); return; }
       close();
@@ -69,13 +74,21 @@ export class DialogueScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     if (this.choosing) return;
-    this.dialogue.tick(delta / 1000);
     const v = this.dialogue.view();
-    if (v.full !== this.line.full) this.line = { full: v.full, laid: typeset(this.body, v.full, BOX.w - 120, 122, 36) };
-    this.body.setText(this.line.laid.slice(0, Math.ceil(this.line.laid.length * v.shown.length / v.full.length)));
+    if (v.text !== this.line) {
+      this.line = v.text;
+      const laid = typeset(this.body, v.text, BOX.w - 120, 122, 36);
+      this.telling = v.slow ? { laid, ms: 0 } : null;
+      this.body.setText(v.slow ? '' : laid);
+    }
+    if (this.telling) {
+      const { laid } = this.telling, n = spokenLength(laid, (this.telling.ms += delta), 3000 / readingSpeed());
+      this.body.setText(laid.slice(0, n));
+      if (n === laid.length) this.telling = null;
+    }
     // 害怕的人說話時，立繪微微發抖
     this.right?.setAngle(v.scared ? Math.sin(this.time.now / 22) * 0.5 : 0);
-    this.arrow.setVisible(v.done && Math.floor(this.time.now / 400) % 2 === 0);
+    this.arrow.setVisible(!this.telling && Math.floor(this.time.now / 400) % 2 === 0);
     const pose = this.poseOf(v);
     const mine = v.heroSad ? 'boy_sad' : 'boy';
     if (this.left && mine !== this.leftPose) {
@@ -116,7 +129,6 @@ export class DialogueScene extends Phaser.Scene {
   /** 最後一句說完後列出選項，問題留在對話框裡 */
   private showChoices(choices: string[], done: (i: number) => void): void {
     this.choosing = true;
-    this.body.setText(this.line.laid);
     this.arrow.setVisible(false);
     const w = 560, h = choices.length * 64 + 64, y = 470 - h, x = this.solo ? 690 : 360;
     // 蓋在立繪上層

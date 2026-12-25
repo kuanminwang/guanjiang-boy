@@ -1,4 +1,4 @@
-import { isSpoken, punct, spaced, tr, typingSpeed } from '../i18n';
+import { isSpoken, punct, spaced, tr, readingSpeed } from '../i18n';
 import Phaser from 'phaser';
 import characters from '../data/characters.json';
 import enemies from '../data/enemies.json';
@@ -20,7 +20,7 @@ type Menu = 'root' | 'fight' | 'bag' | 'summon' | 'guess'
 /** 體力條的左緣；外文標籤比較長，要多留一點 */
 const BAR_X = spaced() ? 236 : 200, FOE_BAR_X = spaced() ? 950 : 906;
 /** 每個字的停留時間（毫秒） */
-const PER_CHAR = 1500 / typingSpeed();
+const PER_CHAR = 1500 / readingSpeed();
 const HERO_X = 290, ENEMY_X = 960, FLOOR = 512;
 /** 指令按鈕的範圍：左邊留給說明，中間是大按鈕，右邊窄欄放次要指令 */
 const MENU: Rect = { x: 452, y: 524, w: 612, h: 168 }, SIDE: Rect = { x: 1074, y: 524, w: 170, h: 168 }, WIDE: Rect = { ...MENU, w: 792 }, GAP = 8;
@@ -531,17 +531,14 @@ export class BattleScene extends Phaser.Scene {
     await this.wait(Math.max(850, 420 + text.length * PER_CHAR));
   }
 
-  /** 故事台詞：逐字出現，沒說完不能跳過，說完要按一下才繼續 */
+  /** 故事台詞：整句直接出現，要按一下才繼續 */
   private async tell(text: string, voice: boolean, who: string = this.enemyId): Promise<void> {
     const line = withName(text, state.name);
     if (voice) this.question.setText(nameOf(who)).setVisible(true);
-    this.message.setText('');
     this.layout(1130, 32, voice ? 580 : 540);
-    const laid = typeset(this.message, line, 1130, voice ? 100 : 120, 32), steps = Math.max(1, line.length);
-    await new Promise<void>((done) => {
-      let n = 0;
-      this.time.addEvent({ delay: PER_CHAR, repeat: steps - 1, callback: () => { this.message.setText(laid.slice(0, Math.ceil(laid.length * ++n / steps))); if (n === steps) done(); } });
-    });
+    this.message.setText(typeset(this.message, line, 1130, voice ? 100 : 120, 32));
+    // 稍停一下，連按時才不會整句沒看到就過去
+    await this.pause(500);
     const next = addHint(this, 1150, 672, [key('E'), tr(' 繼續')]);
     const blink = this.tweens.add({ targets: next, alpha: 0.35, duration: 500, yoyo: true, repeat: -1 });
     await new Promise<void>((done) => { this.skip = () => { this.skip = null; done(); }; });

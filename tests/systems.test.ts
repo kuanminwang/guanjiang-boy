@@ -1,6 +1,6 @@
 import { wrapLines } from '../src/systems/wrap';
 import { describe, expect, it } from 'vitest';
-import { Dialogue } from '../src/systems/dialogue';
+import { Dialogue, spokenLength } from '../src/systems/dialogue';
 import { facingFrom, stickInput, velocityFrom } from '../src/systems/movement';
 
 const none = { left: false, right: false, up: false, down: false };
@@ -23,15 +23,20 @@ describe('移動', () => {
 
 describe('對話', () => {
   const make = () => new Dialogue([{ who: 'boy', text: '師父好' }, { who: 'master', text: '嗯' }]);
-  it('先逐字，按一下補滿，再按換句，最後結束', () => {
+  it('每句直接完整顯示，按一下換句，最後結束', () => {
     const d = make();
-    expect(d.view()).toMatchObject({ shown: '', done: false, onLeft: true, right: 'master' });
+    expect(d.view()).toMatchObject({ text: '師父好', speaker: 'boy', onLeft: true, right: 'master' });
     expect(d.advance()).toBe(true);
-    expect(d.view()).toMatchObject({ shown: '師父好', done: true, speaker: 'boy' });
-    expect(d.advance()).toBe(true);
-    expect(d.view()).toMatchObject({ shown: '', speaker: 'master', onLeft: false });
-    d.tick(1);
+    expect(d.view()).toMatchObject({ text: '嗯', speaker: 'master', onLeft: false });
     expect(d.advance()).toBe(false);
+  });
+});
+
+describe('慢慢說的句子', () => {
+  it('一個字一個字說，刪節號停比較久，最後一定說完', () => {
+    expect(spokenLength('一二三', 250, 100)).toBe(2);
+    expect(spokenLength('一……二', 600, 100)).toBe(2);
+    expect(spokenLength('一……二', 9999, 100)).toBe(4);
   });
 });
 

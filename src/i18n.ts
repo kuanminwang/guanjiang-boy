@@ -17,8 +17,8 @@ let table: Record<string, string> = {};
 export const lang = (): Lang => current;
 /** 以空格分開單字的語言；中文與日文每個字都能換行 */
 export const spaced = (): boolean => current !== 'zh' && current !== 'ja';
-/** 逐字顯示的速度：拼音文字一句話的字母多，要快一點才跟得上閱讀 */
-export const typingSpeed = (): number => (current === 'zh' || current === 'ja' ? 32 : current === 'ko' ? 40 : 64);
+/** 對戰訊息每秒讀幾個字，用來決定停留多久：拼音文字一句話的字母多，讀得快 */
+export const readingSpeed = (): number => (current === 'zh' || current === 'ja' ? 32 : current === 'ko' ? 40 : 64);
 
 /** 翻譯一句話；{0}、{1} 依序換成後面的值 */
 export function tr(source: string, ...values: unknown[]): string {

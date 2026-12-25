@@ -16,13 +16,14 @@ import { GateAct, type GateStep } from './GateAct';
 import { ShrineAct, type ShrineStep } from './ShrineAct';
 import { StreetAct } from './StreetAct';
 import { MAPS, keyOf, visibleActors, revive, type ActorDef, type Border, type ExitDef, type MapDef } from '../systems/maps';
+import { autoRun } from '../settings';
 import { facingFrom, stickInput, velocityFrom, type Facing } from '../systems/movement';
 import type { MapId } from '../systems/save';
 import { CLUES, TRAILS, atLeast, takeStep, visibleClues, within, type ClueId } from '../systems/story';
 import { RES, TEXT, ZOOM, mosaic } from '../ui';
 
 const TILE = 16;
-const SPEED = 82;
+const SPEED = 82, RUN = 1.6;
 const TALK_RANGE = 34;
 /** 煞影在這個距離內，才需要告訴玩家「現在是安全的」 */
 const WARD_RANGE = 170;
@@ -33,7 +34,7 @@ const ITEM_AFTER = 90000;
 const CHASE = { sight: 64, leash: 60, speed: 40, roam: 14 };
 const TINTS = { night: 0x8f94cf, indoor: 0xa89cc0, dawn: 0xffe2c8 };
 const INTERACTIVE_OBJECT_HEIGHT = 16;
-type Keys = Record<'W' | 'A' | 'S' | 'D' | 'UP' | 'DOWN' | 'LEFT' | 'RIGHT' | 'E' | 'SPACE' | 'TAB' | 'ESC' | 'Q' | 'B', Phaser.Input.Keyboard.Key>;
+type Keys = Record<'W' | 'A' | 'S' | 'D' | 'UP' | 'DOWN' | 'LEFT' | 'RIGHT' | 'E' | 'SPACE' | 'SHIFT' | 'TAB' | 'ESC' | 'Q' | 'B', Phaser.Input.Keyboard.Key>;
 type Sprite = Phaser.Physics.Arcade.Sprite;
 
 interface ResumeData { result?: Result; enemy?: EnemyId; choice?: number; solved?: boolean; retry?: boolean }
@@ -145,7 +146,7 @@ export class WorldScene extends Phaser.Scene implements World {
     this.bubble = this.add.container(0, 0, [mark]).setDepth(9000).setVisible(false);
 
     this.cameras.main.setBackgroundColor('#14111c').setZoom(ZOOM * RES).setBounds(0, 0, width, height).setRoundPixels(true).startFollow(this.player, true, 1, 1, 0, 12);
-    this.keys = this.input.keyboard!.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,TAB,ESC,Q,B') as Keys;
+    this.keys = this.input.keyboard!.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,SHIFT,TAB,ESC,Q,B') as Keys;
     const resume = (_s: unknown, data?: ResumeData) => this.onResume(data ?? {});
     this.events.on(Phaser.Scenes.Events.RESUME, resume);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { this.events.off(Phaser.Scenes.Events.RESUME, resume); this.scene.stop('hud'); });
@@ -159,11 +160,12 @@ export class WorldScene extends Phaser.Scene implements World {
     if (this.leaving || this.act) return;
     this.safeFor = Math.max(0, this.safeFor - delta);
     const k = this.keys;
-    const s = stickInput(this.stick);
+    const s = stickInput(this.stick), pace = k.SHIFT.isDown !== autoRun() ? RUN : 1;
     const v = velocityFrom({
       left: s.left || k.A.isDown || k.LEFT.isDown, right: s.right || k.D.isDown || k.RIGHT.isDown,
       up: s.up || k.W.isDown || k.UP.isDown, down: s.down || k.S.isDown || k.DOWN.isDown,
-    }, SPEED);
+    }, SPEED * pace);
+    this.player.anims.timeScale = pace;
     this.player.setVelocity(v.x, v.y);
     this.facing = facingFrom(v, this.facing);
     if (v.x || v.y) this.player.anims.play(`${this.sheet}-${this.facing === 'left' || this.facing === 'right' ? 'side' : this.facing}`, true);

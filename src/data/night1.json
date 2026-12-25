@@ -391,6 +391,7 @@
     {
       "who": "boss_chair",
       "text": "名字……？",
+      "slow": true,
       "mood": "sad"
     }
   ],
@@ -415,6 +416,7 @@
     {
       "who": "boss_chair",
       "text": "他們打我的時候，我一直哭，一直喊。可是，沒有人來。是不是因為……我不乖？",
+      "slow": true,
       "mood": "sad"
     },
     {

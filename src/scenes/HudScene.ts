@@ -8,6 +8,7 @@ import { ITEM_IDS, RELIC_IDS, foundRelics } from '../systems/items';
 import { CLUES, NEIGHBORS, TRAILS, atLeast, type ClueId } from '../systems/story';
 import { INK, TEXT, VIEW, fit, itemArt, key, keyLine, uiCamera, type Token } from '../ui';
 import { isTouch, onTouchChange } from '../touch';
+import { autoRun } from '../settings';
 import { TouchPad } from './TouchPad';
 import type { WorldScene } from './WorldScene';
 
@@ -84,7 +85,7 @@ export class HudScene extends Phaser.Scene {
       menuPlate.setVisible(!isTouch());
       escKey.setVisible(!isTouch());
       showHelp(isTouch() ? [] : [
-        ...(isTesting() ? [tr('【測試，不存檔】 ')] : []), key('W'), key('A'), key('S'), key('D'), tr('／方向鍵 移動　'), key('E'), tr('／空白鍵 互動'),
+        ...(isTesting() ? [tr('【測試，不存檔】 ')] : []), key('W'), key('A'), key('S'), key('D'), tr('／方向鍵 移動　'), key('Shift'), tr(autoRun() ? ' 走路　' : ' 奔跑　'), key('E'), tr('／空白鍵 互動'),
         ...(atLeast(p, 'look') ? ['　', key('Tab'), tr(' 線索簿')] : []), ...(atLeast(p, 'fight') ? ['　', key('Q'), tr(' 圖鑑　'), key('B'), tr(' 背包')] : []),
       ]);
     };

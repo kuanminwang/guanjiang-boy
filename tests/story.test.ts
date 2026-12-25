@@ -96,19 +96,19 @@ describe('劇本', () => {
   it('主角說傷心話的前後，聽別人講時也不笑', () => {
     const d = new Dialogue([{ who: 'boy', text: '甲' }, { who: 'granny', text: '乙' }, { who: 'boy', text: '丙', mood: 'sad' }, { who: 'granny', text: '丁' }, { who: 'boy', text: '戊' }, { who: 'granny', text: '己' }]);
     const seen: boolean[] = [];
-    do { d.tick(99); seen.push(d.view().heroSad); } while (d.advance());
+    do { seen.push(d.view().heroSad); } while (d.advance());
     expect(seen).toEqual([false, true, true, true, false, false]);
   });  it('對方的表情停在他最後說話的樣子，輪到別人說話也不會變回去', () => {
     const d = new Dialogue([{ who: 'narrator', text: '喀喀。' }, { who: 'boss_chair', text: '我好累。', mood: 'sad' }, { who: 'boy', text: '嗯！' }, { who: 'narrator', text: '竹椅變輕了。' }, { who: 'judge', text: '好。' }, { who: 'boy', text: '走吧。' }]);
     const seen: [string | null, boolean][] = [];
-    do { d.tick(99); const v = d.view(); seen.push([v.right, v.upset]); } while (d.advance());
+    do { const v = d.view(); seen.push([v.right, v.upset]); } while (d.advance());
     expect(seen).toEqual([['boss_chair', true], ['boss_chair', true], ['boss_chair', true], ['boss_chair', true], ['judge', false], ['judge', false]]);
   });
 
   it('純旁白不顯示立繪；換人說話時右側跟著換', () => {
     expect(new Dialogue(prologue.intro.filter((l) => l.who === 'narrator')).view()).toMatchObject({ left: null, right: null });
     const d = new Dialogue(prologue.report);
-    for (let i = 0; i < 4; i++) { d.tick(99); d.advance(); }
+    for (let i = 0; i < 4; i++) { d.advance(); }
     expect(d.view()).toMatchObject({ speaker: 'lantern_child', right: 'lantern_child' });
   });
 });

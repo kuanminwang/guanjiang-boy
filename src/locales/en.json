@@ -1247,5 +1247,8 @@
  "全螢幕：{0}": "Full screen: {0}",
  "用 Safari 開啟這一頁，點「分享」按鈕，再選「加入主畫面」。之後從圖示打開，就是全螢幕。": "Open this page in Safari, tap the Share button, then choose “Add to Home Screen”. Open the game from its icon to play in full screen.",
  "從圖示打開會另外存進度，建議一開始就先加入。": "The icon version keeps its own save, so it’s best to add it before you start.",
- "知道了": "Got it"
+ "知道了": "Got it",
+ "自動奔跑：{0}": "Auto-run: {0}",
+ " 奔跑　": " Run  ",
+ " 走路　": " Walk  "
 }
