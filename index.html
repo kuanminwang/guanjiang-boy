@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>官將少年：夜行鎮煞</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0d18; overflow: hidden; }
+      body { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+      .name-form input { -webkit-user-select: text; user-select: text; }
+      #game { height: 100%; height: 100dvh; }
+      /* 手機直拿時畫面太小，請玩家轉橫 */
+      #turn { display: none; position: fixed; inset: 0; z-index: 9; background: #0b0d18; color: #f8dfae; font: 1.4rem/1.8 "Noto Sans TC", "Microsoft JhengHei", sans-serif; text-align: center; align-content: center; justify-items: center; gap: 1.5rem; }
+      #turn i { width: 3rem; height: 5.2rem; border: .25rem solid #f0bd4a; border-radius: .6rem; animation: turn 2.4s ease-in-out infinite; }
+      @keyframes turn { 0%, 25% { transform: none; } 60%, 100% { transform: rotate(-90deg); } }
+      @media (orientation: portrait) and (pointer: coarse) { #turn { display: grid; } }
+      /* 畫布以兩倍解析度繪製，縮小時要平滑取樣 */
+      #game canvas { image-rendering: auto !important; }
+      .name-form { position: fixed; transform: translate(-50%, -50%); width: 17em; box-sizing: border-box; padding: 1em 1.4em; display: grid; gap: .5em; justify-items: center; color: #f8dfae; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 30'%3E%3Cg transform='matrix(1 0 0 1 0 0)'%3E%3Cpath d='M2 2H40L34 8H27L25 12H19L17 16L12 17L11 21L8 22L2 28Z' fill='%23c39a61' stroke='%231d0f0d'/%3E%3Cpath d='M6 13V6H13V10H9.5M17 9V5.5H23V9M26.5 5.5H32M6 16.5H10V13.5H14M5.5 19.5V23' fill='none' stroke='%231d0f0d' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") left top / 2em no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 30'%3E%3Cg transform='matrix(-1 0 0 1 42 0)'%3E%3Cpath d='M2 2H40L34 8H27L25 12H19L17 16L12 17L11 21L8 22L2 28Z' fill='%23c39a61' stroke='%231d0f0d'/%3E%3Cpath d='M6 13V6H13V10H9.5M17 9V5.5H23V9M26.5 5.5H32M6 16.5H10V13.5H14M5.5 19.5V23' fill='none' stroke='%231d0f0d' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") right top / 2em no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 30'%3E%3Cg transform='matrix(1 0 0 -1 0 30)'%3E%3Cpath d='M2 2H40L34 8H27L25 12H19L17 16L12 17L11 21L8 22L2 28Z' fill='%23c39a61' stroke='%231d0f0d'/%3E%3Cpath d='M6 13V6H13V10H9.5M17 9V5.5H23V9M26.5 5.5H32M6 16.5H10V13.5H14M5.5 19.5V23' fill='none' stroke='%231d0f0d' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") left bottom / 2em no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 30'%3E%3Cg transform='matrix(-1 0 0 -1 42 30)'%3E%3Cpath d='M2 2H40L34 8H27L25 12H19L17 16L12 17L11 21L8 22L2 28Z' fill='%23c39a61' stroke='%231d0f0d'/%3E%3Cpath d='M6 13V6H13V10H9.5M17 9V5.5H23V9M26.5 5.5H32M6 16.5H10V13.5H14M5.5 19.5V23' fill='none' stroke='%231d0f0d' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") right bottom / 2em no-repeat, linear-gradient(#2f1b1f, #26151a); border: .12em solid #c39a61; border-radius: .25em; box-shadow: 0 0 0 .04em #1d0f0d, inset 0 0 0 .05em #1d0f0d, 0 .1em .2em #0008; }
+      .name-form label { color: #ffd75a; font-size: 1.2em; }
+      .name-form input { width: 100%; box-sizing: border-box; padding: .3em; font: inherit; font-size: 1.2em; text-align: center; color: #1c1826; background: #f6f1e4; border: .08em solid #c39a61; border-radius: .15em; }
+      .name-form p { margin: 0; font-size: .75em; color: #cdb9a0; }
+      .name-form button { font: inherit; padding: .3em 1.2em; color: #3a2310; font-weight: bold; background: linear-gradient(#ecd08a, #cfa64f); border: .06em solid #6b4a1c; border-radius: .3em; cursor: pointer; }
+      .name-form :focus-visible { outline: .12em solid #ffd75a; outline-offset: .1em; }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="turn"><i></i><div>請把手機轉成橫的<br />這樣才看得清楚</div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

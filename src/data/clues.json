@@ -1,0 +1,19 @@
+{
+  "oil": {"name": "一滴滴的燈油", "place": "香爐旁", "x": 424, "y": 246, "fact": true, "text": "還是溫的，一滴一滴，從廟門外滴到這裡。有人提著燈，剛剛才走過去。", "map": "courtyard", "stage": "look", "judged": "fight"},
+  "prints": {"name": "兩排小腳印", "place": "中央石道", "x": 384, "y": 352, "fact": true, "text": "兩排小腳印，從廟門外走進來。一排濕，一排乾，靠得很近，像有人牽著另一個人走。", "map": "courtyard", "stage": "look", "judged": "fight"},
+  "note": {"name": "牆上的紙條", "place": "紅牆邊", "x": 240, "y": 138, "fact": false, "text": "「聽說半夜飄來飄去的光是鬼火，會把人帶走！」沒有寫名字，也沒有寫是誰看到的。", "map": "courtyard", "stage": "look", "judged": "fight"},
+  "lyrics": {"name": "抄歌詞的紙條", "place": "村落廟埕", "map": "village", "stage": "n1_note", "x": 332, "y": 340, "fact": true, "judged": "n1_boss", "text": "「月光光，竹椅排排，你坐我也坐，還有一個□□。」最後兩格是空白的。"},
+  "register": {"name": "廟簿殘頁", "place": "村廟", "map": "village", "stage": "n1_ask", "x": 548, "y": 390, "fact": true, "judged": "n1_boss", "text": "某年中秋，廟裡給孩子發新衣的名單。別人都有名字，只有一行寫著「小女孩，一名」。"},
+  "hearsay": {"name": "大人們的說法", "place": "村子裡", "fact": false, "judged": "n1_boss", "text": "她是養女，被那戶人家虐待，後來在竹椅上過世。阿婆說她三歲，廟祝說五、六歲，都是「聽人家講的」。", "stage": "n1_ask"},
+  "notches": {"name": "椅背刻痕", "place": "舊學堂", "fact": true, "judged": "n1_boss", "text": "四張竹椅，椅背各刻了 3、4、5、6 道痕。一道痕，就是請她的歌裡，一個字。", "stage": "n1_school"},
+  "mat": {"name": "灶邊的小草席", "place": "學堂灶間", "map": "school", "stage": "n1_school", "x": 366, "y": 104, "fact": true, "judged": "n1_boss", "text": "好小的一張草席，邊緣都燻黑了。有個孩子，每天睡在這裡。"},
+  "cloth": {"name": "摺好的布巾", "place": "海邊", "stage": "n2_path", "fact": true, "judged": "n2_boss", "text": "男人用的布巾，洗得很乾淨，摺成四方。有人一直替他收著。"},
+  "ledger": {"name": "舊船簿", "place": "船寮", "map": "coast", "stage": "n2_ask", "x": 64, "y": 358, "fact": true, "judged": "n2_boss", "text": "有兩筆。前一年，她丈夫的船翻了。隔年元宵，丈夫的朋友搭船出海：「平安靠岸，全船無事。」船夫也在對岸見過他。"},
+  "rumour": {"name": "海邊的傳言", "place": "海邊聚落", "stage": "n2_ask", "fact": false, "judged": "n2_boss", "text": "大家都說，丈夫的朋友沒回來，是因為船也沉了。可是，沒有人親眼看過。"},
+  "letters": {"name": "四封沒寄出的信", "place": "林投樹徑", "stage": "n2_grove", "fact": true, "judged": "n2_boss", "text": "她寫了四封信，求他還錢。丈夫留下的錢、賣房子的錢，全被他拿走了。信上沒有地址，因為他從來沒說自己住哪裡。"},
+  "script": {"name": "說書人的話本", "place": "府城巷口", "stage": "n3_ask", "fact": false, "judged": "n3_boss", "text": "寫得很嚇人：青光、紙錢、半夜的喊聲。沒有一句寫到她是怎麼死的。"},
+  "silver": {"name": "退回的銀子", "place": "舊宅內房", "map": "house", "stage": "n3_house", "x": 366, "y": 112, "fact": true, "judged": "n3_boss", "text": "一包沒拆過的銀子。紙上寫著：「請收回，莫再來。陳守娘。」"},
+  "bolt": {"name": "門外的門閂", "place": "舊宅內房門口", "map": "house", "stage": "n3_house", "x": 252, "y": 196, "fact": true, "judged": "n3_boss", "text": "門閂裝在門的外面。房間裡的人，不可能自己鎖上。"},
+  "petition": {"name": "弟弟的狀紙", "place": "公堂舊址", "map": "court", "stage": "n3_court", "x": 104, "y": 170, "fact": true, "judged": "n3_boss", "text": "「家姐滿身是傷，並非病故。求大人明察。」紙角都被捏皺了。"},
+  "stones": {"name": "街坊的石頭", "place": "公堂舊址", "map": "court", "stage": "n3_court", "x": 312, "y": 170, "fact": true, "judged": "n3_boss", "text": "一堆石頭，排得整整齊齊。底下壓著一張紙，寫滿了丟石頭的人的名字。"}
+}

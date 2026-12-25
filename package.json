@@ -1,0 +1,28 @@
+{
+  "name": "guanjiang-boy",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "art": "node tools/process-art.mjs && node tools/make-sprites.mjs && node tools/make-tiles.mjs && node tools/process-screens.mjs",
+    "audio": "node tools/make-audio.mjs",
+    "music": "node tools/import-music.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans": "^6.0.0",
+    "@fontsource/noto-sans-jp": "^5.3.2",
+    "@fontsource/noto-sans-kr": "^5.3.2",
+    "@fontsource/noto-sans-tc": "^5.3.2",
+    "phaser": "^4.3.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

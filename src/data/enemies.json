@@ -1,0 +1,10 @@
+{
+  "paper": { "qi": 30, "atk": 5, "exp": 4, "open": "紙人輕輕晃動，擺出了架勢。", "win": "紙人輕輕落地。這一課學會了。", "script": ["strike", "charge", "heavy", "veil"] },
+  "ghost_food": { "qi": 42, "atk": 7, "exp": 10, "open": "「餓了吧？來，吃一個……」", "win": "籃子空了，煞影露出安心的神情，慢慢散去。", "script": ["lure", "strike", "charge", "heavy"] },
+  "ghost_hair": { "qi": 46, "atk": 7, "exp": 12, "open": "長髮底下，傳來低低的呼吸聲。", "win": "長髮垂落，煞影安靜地沉入地面。", "script": ["double", "strike", "charge", "heavy"] },
+  "ghost_redcap": { "qi": 40, "atk": 9, "exp": 11, "open": "「我迷路了，你可以牽我的手嗎？」", "win": "「原來路在這裡啊。」紅帽的身影走遠了。", "script": ["plead", "heavy", "strike", "veil"] },
+  "ghost_shroud": { "qi": 44, "atk": 7, "exp": 12, "open": "白布底下，傳來細細的哭聲。", "win": "哭聲停了，白布隨風輕輕飄起。", "script": ["hide", "strike", "strike", "lure"] },
+  "boss_chair": { "qi": 84, "atk": 7, "exp": 30, "open": "「你也是來玩的嗎？那你要陪我，玩到最後喔。」", "win": "椅子不再搖了。她抬起頭，看著你。", "script": ["cover", "strike", "wail", "charge", "heavy"] },
+  "boss_lintou": { "qi": 110, "atk": 9, "exp": 45, "open": "「你看見他的船了嗎？沒有的話，就別過來。」", "win": "風停了。你走到了她面前。", "script": ["cover", "strike", "wail", "charge", "heavy"] },
+  "boss_chen": { "qi": 135, "atk": 10, "exp": 60, "open": "「說我收了錢，說我病死了……你也是這樣聽來的吧？」", "win": "六道光落在她身邊。她回過頭，看著那塊空白的牌位。", "script": ["cover", "strike", "wail", "charge", "heavy"] }
+}

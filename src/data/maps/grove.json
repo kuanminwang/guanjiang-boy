@@ -1,0 +1,71 @@
+{
+  "cols": 40,
+  "rows": 26,
+  "base": "sand",
+  "tint": "night",
+  "spawn": {"x": 56, "y": 204},
+  "border": {"x": 520, "half": 70, "bottom": false, "gapY": [150, 240]},
+  "tide": {"x": 0, "y": 304, "w": 640, "h": 64, "period": 4500},
+  "blocks": [
+    {"x": 0, "y": 0, "w": 640, "h": 88},
+    {"x": 0, "y": 0, "w": 40, "h": 168},
+    {"x": 0, "y": 236, "w": 40, "h": 180},
+    {"x": 600, "y": 0, "w": 40, "h": 416},
+    {"x": 0, "y": 376, "w": 640, "h": 40}
+  ],
+  "areas": [
+    {"tile": 0, "x": 0, "y": 0, "w": 40, "h": 8},
+    {"tile": 14, "x": 0, "y": 19, "w": 40, "h": 4},
+    {"tile": 16, "x": 0, "y": 23, "w": 40, "h": 1},
+    {"tile": 15, "x": 0, "y": 24, "w": 40, "h": 2}
+  ],
+  "props": [
+    {"kind": "teastand", "x": 72, "y": 254, "bw": 22, "bh": 10},
+    {"kind": "oldtree", "x": 520, "y": 128, "bw": 44, "bh": 14},
+    {"kind": "stonetable", "x": 430, "y": 150, "bw": 34, "bh": 12},
+    {"kind": "pandanus", "x": 100, "y": 124, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 210, "y": 112, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 210, "y": 140, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 210, "y": 168, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 210, "y": 196, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 300, "y": 206, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 334, "y": 206, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 368, "y": 206, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 368, "y": 234, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 368, "y": 262, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 480, "y": 262, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 514, "y": 262, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 110, "y": 270, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 144, "y": 280, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 580, "y": 150, "bw": 28, "bh": 10},
+    {"kind": "pandanus", "x": 250, "y": 276, "bw": 28, "bh": 10},
+    {"kind": "lantern", "x": 84, "y": 164, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 398, "y": 176, "bw": 8, "bh": 6}
+  ],
+  "walls": [],
+  "actors": [
+    {"id": "letter", "key": "letter_1", "x": 150, "y": 126, "from": "n2_grove", "until": "n2_grove", "once": true},
+    {"id": "letter", "key": "letter_2", "x": 300, "y": 150, "from": "n2_grove", "until": "n2_grove", "once": true},
+    {"id": "letter", "key": "letter_3", "x": 560, "y": 232, "from": "n2_grove", "until": "n2_grove", "once": true},
+    {"id": "letter", "key": "letter_4", "x": 330, "y": 346, "from": "n2_grove", "until": "n2_grove", "once": true, "tidal": true},
+    {"id": "ghost_shroud", "key": "grove_shroud", "x": 270, "y": 240, "from": "n2_grove", "until": "n2_boss"},
+    {"id": "ghost_hair", "key": "grove_hair", "x": 520, "y": 210, "from": "n2_grove", "until": "n2_grove"},
+    {"id": "boss_lintou", "x": 520, "y": 156, "from": "n2_boss", "until": "n2_boss"},
+    {"id": "altar", "x": 520, "y": 160, "from": "n2_dawn"},
+    {"id": "boatman", "x": 470, "y": 204, "from": "n2_dawn"},
+    {"id": "auntie", "x": 560, "y": 196, "from": "n2_dawn"},
+    {"id": "vendor", "x": 584, "y": 214, "from": "n2_dawn"}
+  ],
+  "exits": [
+    {"x": 0, "y": 168, "w": 34, "h": 68, "face": "left", "to": "coast", "at": {"x": 584, "y": 322}}
+  ],
+  "spots": [
+    {"key": "tea", "x": 72, "y": 258, "from": "fight"},
+    {"key": "table", "x": 430, "y": 166, "from": "n2_grove", "until": "n2_think"}
+  ],
+  "items": [
+    {"id": "cakes", "x": 260, "y": 290},
+    {"id": "teas", "x": 580, "y": 290},
+    {"id": "lamps", "x": 440, "y": 300}
+  ]
+}

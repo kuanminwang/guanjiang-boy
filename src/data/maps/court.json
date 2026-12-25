@@ -1,0 +1,45 @@
+{
+  "cols": 26,
+  "rows": 20,
+  "base": "wood",
+  "tint": "indoor",
+  "spawn": {"x": 208, "y": 282},
+  "blocks": [
+    {"x": 0, "y": 0, "w": 416, "h": 50},
+    {"x": 0, "y": 0, "w": 16, "h": 320},
+    {"x": 400, "y": 0, "w": 16, "h": 320},
+    {"x": 0, "y": 304, "w": 416, "h": 16}
+  ],
+  "areas": [
+    {"tile": 10, "x": 0, "y": 0, "w": 26, "h": 3},
+    {"tile": 12, "x": 0, "y": 0, "w": 1, "h": 20},
+    {"tile": 12, "x": 25, "y": 0, "w": 1, "h": 20},
+    {"tile": 12, "x": 0, "y": 19, "w": 26, "h": 1},
+    {"tile": 9, "x": 11, "y": 18, "w": 4, "h": 2}
+  ],
+  "props": [
+    {"kind": "bench", "x": 208, "y": 104, "bw": 70, "bh": 18},
+    {"kind": "lamp", "x": 150, "y": 72, "bw": 8, "bh": 6},
+    {"kind": "lamp", "x": 266, "y": 72, "bw": 8, "bh": 6},
+    {"kind": "placard", "x": 60, "y": 120, "bw": 14, "bh": 8},
+    {"kind": "placard", "x": 356, "y": 120, "bw": 14, "bh": 8},
+    {"kind": "placard", "x": 60, "y": 210, "bw": 14, "bh": 8},
+    {"kind": "placard", "x": 356, "y": 210, "bw": 14, "bh": 8}
+  ],
+  "walls": [],
+  "actors": [
+    {"id": "ghost_hair", "key": "court_hair", "x": 100, "y": 272, "from": "n3_court", "until": "n3_boss"}
+  ],
+  "exits": [
+    {"x": 188, "y": 296, "w": 40, "h": 12, "face": "down", "to": "alley", "at": {"x": 470, "y": 150}}
+  ],
+  "spots": [
+    {"key": "bench", "x": 208, "y": 120, "from": "n3_court", "until": "n3_case"}
+  ],
+  "items": [
+    {"id": "cakes", "x": 48, "y": 272},
+    {"id": "teas", "x": 372, "y": 264},
+    {"id": "blocks", "x": 208, "y": 240},
+    {"id": "lion", "x": 352, "y": 256}
+  ]
+}

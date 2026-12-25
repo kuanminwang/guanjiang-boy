@@ -1,0 +1,59 @@
+{
+  "cols": 40,
+  "rows": 26,
+  "base": "grass",
+  "tint": "night",
+  "spawn": {"x": 320, "y": 356},
+  "blocks": [
+    {"x": 0, "y": 0, "w": 640, "h": 88},
+    {"x": 0, "y": 0, "w": 40, "h": 416},
+    {"x": 600, "y": 0, "w": 40, "h": 416},
+    {"x": 0, "y": 376, "w": 640, "h": 40}
+  ],
+  "areas": [
+    {"tile": 3, "x": 2, "y": 7, "w": 36, "h": 17}
+  ],
+  "border": {"x": 320, "half": 300},
+  "props": [
+    {"kind": "teastand", "x": 380, "y": 232, "bw": 22, "bh": 10},
+    {"kind": "manor", "x": 160, "y": 130, "bw": 136, "bh": 42},
+    {"kind": "house", "x": 315, "y": 130, "bw": 88, "bh": 42},
+    {"kind": "yamen", "x": 470, "y": 130, "bw": 136, "bh": 42},
+    {"kind": "house", "x": 110, "y": 300, "bw": 88, "bh": 42},
+    {"kind": "house", "x": 530, "y": 300, "bw": 88, "bh": 42},
+    {"kind": "stall", "x": 250, "y": 236, "bw": 44, "bh": 14},
+    {"kind": "well", "x": 400, "y": 300, "bw": 26, "bh": 14},
+    {"kind": "lantern", "x": 90, "y": 160, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 240, "y": 160, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 390, "y": 160, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 556, "y": 160, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 220, "y": 330, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 440, "y": 340, "bw": 8, "bh": 6}
+  ],
+  "walls": [
+    {"x": 3, "y": 23, "n": 14},
+    {"x": 23, "y": 23, "n": 14}
+  ],
+  "actors": [
+    {"id": "teaman", "x": 290, "y": 240, "from": "n3_ask", "until": "n3_dawn"},
+    {"id": "neighbor", "x": 190, "y": 300, "from": "n3_ask", "until": "n3_dawn"},
+    {"id": "watchman", "x": 440, "y": 226, "from": "n3_ask", "until": "n3_dawn"},
+    {"id": "teller", "x": 360, "y": 340, "from": "n3_ask", "until": "n3_dawn"},
+    {"id": "ghost_redcap", "key": "alley_redcap", "x": 100, "y": 222, "from": "n3_house", "until": "n3_boss"},
+    {"id": "ghost_food", "key": "alley_food", "x": 550, "y": 200, "from": "n3_ask", "until": "n3_boss"},
+    {"id": "ghost_shroud", "key": "alley_shroud", "x": 520, "y": 336, "from": "n3_ask", "until": "n3_boss"}
+  ],
+  "exits": [
+    {"x": 146, "y": 126, "w": 28, "h": 16, "face": "up", "to": "house", "at": {"x": 136, "y": 282}},
+    {"x": 456, "y": 126, "w": 28, "h": 16, "face": "up", "to": "court", "at": {"x": 208, "y": 282}}
+  ],
+  "spots": [
+    {"key": "tea", "x": 380, "y": 236, "from": "fight"}
+  ],
+  "items": [
+    {"id": "cakes", "x": 64, "y": 216},
+    {"id": "teas", "x": 580, "y": 250},
+    {"id": "zongzi", "x": 310, "y": 300},
+    {"id": "censer", "x": 250, "y": 186}
+  ]
+}

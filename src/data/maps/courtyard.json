@@ -1,0 +1,57 @@
+{
+  "cols": 48,
+  "rows": 32,
+  "base": "grass",
+  "tint": "night",
+  "entrance": {"x": 384, "y": 448},
+  "spawn": {"x": 384, "y": 300},
+  "border": {"x": 384, "half": 100},
+  "blocks": [
+    {"x": 0, "y": 0, "w": 768, "h": 88},
+    {"x": 0, "y": 0, "w": 40, "h": 512},
+    {"x": 728, "y": 0, "w": 40, "h": 512},
+    {"x": 0, "y": 478, "w": 768, "h": 34}
+  ],
+  "areas": [
+    {"tile": 3, "x": 13, "y": 8, "w": 22, "h": 17},
+    {"tile": 5, "x": 23, "y": 8, "w": 2, "h": 21},
+    {"tile": 6, "x": 4, "y": 11, "w": 7, "h": 11}
+  ],
+  "props": [
+    {"kind": "teastand", "x": 336, "y": 276, "bw": 22, "bh": 10},
+    {"kind": "temple", "x": 384, "y": 144, "bw": 184, "bh": 66},
+    {"kind": "burner", "x": 384, "y": 236, "bw": 28, "bh": 12},
+    {"kind": "lantern", "x": 268, "y": 164, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 500, "y": 164, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 220, "y": 392, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 548, "y": 392, "bw": 8, "bh": 6}
+  ],
+  "walls": [
+    {"x": 13, "y": 7, "n": 5},
+    {"x": 30, "y": 7, "n": 5}
+  ],
+  "actors": [
+    {"id": "master", "x": 344, "y": 196},
+    {"id": "lantern_child", "x": 424, "y": 196, "summon": true},
+    {"id": "general_red", "x": 290, "y": 250, "summon": true},
+    {"id": "general_blue", "x": 478, "y": 250, "summon": true},
+    {"id": "general_green", "x": 290, "y": 320, "summon": true},
+    {"id": "tiger", "x": 478, "y": 320, "summon": true},
+    {"id": "judge", "x": 384, "y": 370, "summon": true},
+    {"id": "chair_girl", "key": "friend_yard", "x": 280, "y": 196, "from": "n2_ready", "until": "n2_ready"},
+    {"id": "paper", "x": 316, "y": 196},
+    {"id": "ghost_food", "x": 90, "y": 220, "from": "n2_ready"},
+    {"id": "ghost_hair", "x": 146, "y": 236, "from": "n2_ready"},
+    {"id": "ghost_shroud", "x": 146, "y": 324, "from": "n2_ready"}
+  ],
+  "spots": [
+    {"key": "tea", "x": 336, "y": 280, "from": "fight"}
+  ],
+  "items": [
+    {"id": "cakes", "x": 250, "y": 350},
+    {"id": "teas", "x": 540, "y": 240},
+    {"id": "blocks", "x": 560, "y": 330},
+    {"id": "sticks", "x": 540, "y": 190},
+    {"id": "stool", "x": 232, "y": 300}
+  ]
+}

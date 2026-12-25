@@ -1,0 +1,61 @@
+{
+  "cols": 40,
+  "rows": 30,
+  "base": "grass",
+  "tint": "night",
+  "spawn": {"x": 320, "y": 420},
+  "border": {"x": 320, "half": 100},
+  "blocks": [
+    {"x": 0, "y": 0, "w": 640, "h": 88},
+    {"x": 0, "y": 0, "w": 40, "h": 480},
+    {"x": 600, "y": 0, "w": 40, "h": 480},
+    {"x": 0, "y": 446, "w": 640, "h": 34}
+  ],
+  "areas": [
+    {"tile": 8, "x": 19, "y": 7, "w": 2, "h": 21},
+    {"tile": 8, "x": 6, "y": 15, "w": 28, "h": 2},
+    {"tile": 8, "x": 15, "y": 17, "w": 10, "h": 6},
+    {"tile": 8, "x": 21, "y": 23, "w": 13, "h": 2},
+    {"tile": 6, "x": 4, "y": 20, "w": 7, "h": 6}
+  ],
+  "props": [
+    {"kind": "teastand", "x": 400, "y": 300, "bw": 22, "bh": 10},
+    {"kind": "offering", "x": 280, "y": 304, "bw": 14, "bh": 6},
+    {"kind": "offering", "x": 360, "y": 304, "bw": 14, "bh": 6},
+    {"kind": "schoolhouse", "x": 320, "y": 112, "bw": 152, "bh": 50},
+    {"kind": "house", "x": 130, "y": 232, "bw": 88, "bh": 42},
+    {"kind": "house", "x": 520, "y": 232, "bw": 88, "bh": 42},
+    {"kind": "shrine", "x": 520, "y": 372, "bw": 76, "bh": 34},
+    {"kind": "lantern", "x": 250, "y": 150, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 390, "y": 150, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 250, "y": 366, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 450, "y": 376, "bw": 8, "bh": 6}
+  ],
+  "walls": [
+
+  ],
+  "actors": [
+    {"id": "ritual_chair", "key": "song_chair", "x": 320, "y": 308},
+    {"id": "kid_a_scared", "key": "kid_a", "x": 280, "y": 338, "until": "n1_rhyme"},
+    {"id": "kid_b", "x": 348, "y": 322, "until": "n1_rhyme"},
+    {"id": "kid_a", "key": "kid_a_dawn", "x": 296, "y": 324, "from": "n1_dawn"},
+    {"id": "kid_b", "key": "kid_b_dawn", "x": 344, "y": 324, "from": "n1_dawn"},
+    {"id": "granny", "x": 170, "y": 256, "from": "n1_ask"},
+    {"id": "keeper", "x": 490, "y": 392, "from": "n1_ask"},
+    {"id": "ghost_shroud", "key": "village_shroud", "x": 420, "y": 392, "from": "n1_ask", "until": "n1_boss"},
+    {"id": "ghost_food", "key": "village_food", "x": 110, "y": 370, "from": "n1_ask", "until": "n1_boss"}
+  ],
+  "exits": [
+    {"x": 306, "y": 112, "w": 28, "h": 12, "face": "up", "to": "school", "at": {"x": 136, "y": 282}}
+  ],
+  "spots": [
+    {"key": "tea", "x": 400, "y": 304, "from": "fight"}
+  ],
+  "items": [
+    {"id": "cakes", "x": 90, "y": 410},
+    {"id": "teas", "x": 560, "y": 300},
+    {"id": "blocks", "x": 480, "y": 300},
+    {"id": "zongzi", "x": 240, "y": 420},
+    {"id": "chair", "x": 212, "y": 262}
+  ]
+}

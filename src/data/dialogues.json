@@ -1,0 +1,21 @@
+{
+  "master": [
+    { "who": "master", "text": "先聽，再看，最後才出手。平安符我替你補滿了。" }
+  ],
+  "general_red": [{ "who": "general_red", "text": "烈焰破陣！護煞再厚，我也替你劈開。" }],
+  "general_blue": [{ "who": "general_blue", "text": "寒威定身。敵人停下來，你才看得清楚。" }],
+  "general_green": [{ "who": "general_green", "text": "欺負弱小的，一個都別想逃。看我這支三叉！" }],
+  "tiger": [{ "who": "tiger", "text": "煞影跑得再快，也快不過虎爺。" }],
+  "lantern_child": [
+    { "who": "lantern_child", "text": "跟著燈走，藏起來的線索都會現形。" },
+    { "who": "boy", "text": "那真的跟假的，也分得出來嗎？" },
+    { "who": "lantern_child", "text": "燈只負責照亮，要分真假，還得靠你自己。" }
+  ],
+  "judge": [{ "who": "judge", "text": "未明真相，不得落筆。先把證詞找齊。" }],
+  "tea_first": [
+    { "who": "narrator", "text": "路邊擺著一桶茶，紅紙上寫著「奉茶」。" },
+    { "who": "boy", "text": "師父說過，奉茶是給過路人喝的，不用錢。喝完要記得說謝謝。" }
+  ],
+  "tea": [{ "who": "narrator", "text": "喝了一碗奉茶，體力和靈力都補滿了。" }],
+  "tea_full": [{ "who": "boy", "text": "現在還不渴。累了再回來喝吧。" }]
+}

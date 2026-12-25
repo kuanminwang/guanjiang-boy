@@ -1,0 +1,56 @@
+{
+  "cols": 40,
+  "rows": 30,
+  "base": "grass",
+  "tint": "night",
+  "spawn": {"x": 320, "y": 116},
+  "border": {"x": 320, "half": 40, "bottom": false, "gapY": [270, 360]},
+  "blocks": [
+    {"x": 0, "y": 0, "w": 640, "h": 88},
+    {"x": 0, "y": 0, "w": 40, "h": 480},
+    {"x": 600, "y": 0, "w": 40, "h": 290},
+    {"x": 600, "y": 352, "w": 40, "h": 128},
+    {"x": 0, "y": 416, "w": 640, "h": 64}
+  ],
+  "areas": [
+    {"tile": 8, "x": 19, "y": 0, "w": 2, "h": 16},
+    {"tile": 13, "x": 0, "y": 16, "w": 40, "h": 9},
+    {"tile": 14, "x": 0, "y": 25, "w": 40, "h": 1},
+    {"tile": 16, "x": 0, "y": 26, "w": 40, "h": 1},
+    {"tile": 15, "x": 0, "y": 27, "w": 40, "h": 3}
+  ],
+  "props": [
+    {"kind": "teastand", "x": 372, "y": 200, "bw": 22, "bh": 10},
+    {"kind": "house", "x": 130, "y": 190, "bw": 88, "bh": 42},
+    {"kind": "house", "x": 520, "y": 190, "bw": 88, "bh": 42},
+    {"kind": "boathouse", "x": 110, "y": 336, "bw": 84, "bh": 32},
+    {"kind": "boat", "x": 250, "y": 404, "bw": 56, "bh": 10},
+    {"kind": "boat", "x": 500, "y": 404, "bw": 56, "bh": 10},
+    {"kind": "stall", "x": 400, "y": 250, "bw": 44, "bh": 14},
+    {"kind": "lantern", "x": 270, "y": 200, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 450, "y": 280, "bw": 8, "bh": 6},
+    {"kind": "lantern", "x": 570, "y": 280, "bw": 8, "bh": 6},
+    {"kind": "pandanus", "x": 560, "y": 384, "bw": 28, "bh": 10}
+  ],
+  "walls": [],
+  "actors": [
+    {"id": "chair_girl", "key": "friend_coast", "x": 288, "y": 170, "from": "n2_path", "until": "n2_boss"},
+    {"id": "auntie", "x": 176, "y": 212, "from": "n2_path", "until": "n2_boss"},
+    {"id": "vendor", "x": 436, "y": 252, "from": "n2_path", "until": "n2_boss"},
+    {"id": "boatman", "x": 166, "y": 350, "from": "n2_path", "until": "n2_boss"},
+    {"id": "ghost_food", "key": "coast_food", "x": 290, "y": 330, "from": "n2_ask", "until": "n2_boss"},
+    {"id": "ghost_hair", "key": "coast_hair", "x": 510, "y": 344, "from": "n2_ask", "until": "n2_boss"}
+  ],
+  "exits": [
+    {"x": 604, "y": 290, "w": 36, "h": 62, "face": "right", "to": "grove", "at": {"x": 56, "y": 204}}
+  ],
+  "spots": [
+    {"key": "tea", "x": 372, "y": 204, "from": "fight"}
+  ],
+  "items": [
+    {"id": "cakes", "x": 200, "y": 380},
+    {"id": "teas", "x": 470, "y": 330},
+    {"id": "zongzi", "x": 540, "y": 310},
+    {"id": "steamer", "x": 350, "y": 262}
+  ]
+}

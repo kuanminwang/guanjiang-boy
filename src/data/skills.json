@@ -1,0 +1,8 @@
+{
+  "lantern_child": { "short": "童子", "tag": "引", "name": "照路", "cost": 2, "desc": "照出隱身的煞影，下一次傷害提高五成。" },
+  "tiger": { "short": "虎爺", "tag": "追", "name": "虎躍追擊", "cost": 3, "desc": "連續追打兩次。" },
+  "general_green": { "short": "損將軍", "tag": "罰", "name": "三叉罰惡", "cost": 5, "desc": "全力刺出三叉，威力最強的一擊。" },
+  "general_red": { "short": "紅臉", "tag": "破", "name": "烈焰破陣", "cost": 4, "desc": "強力一擊，還能打碎護煞（對方的保護罩）。" },
+  "general_blue": { "short": "藍臉", "tag": "困", "name": "寒威定身", "cost": 4, "desc": "讓對方這回合無法行動。" },
+  "judge": { "short": "判官", "tag": "封", "name": "陰陽裁定", "cost": 5, "desc": "煞氣剩三成五以下時，直接鎮煞。" }
+}
