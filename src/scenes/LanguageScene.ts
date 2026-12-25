@@ -9,10 +9,10 @@ import { INK, TEXT, VIEW, addHighlight, addHint, fit, key, uiCamera } from '../u
 export class LanguageScene extends Phaser.Scene {
   constructor() { super('language'); }
 
-  create({ from }: { from: 'title' | 'pause' }): void {
+  create({ from }: { from: 'welcome' | 'title' | 'pause' }): void {
     uiCamera(this);
     const cx = VIEW.width / 2;
-    if (from === 'title') this.add.image(cx, VIEW.height / 2, 'screen_title').setDisplaySize(VIEW.width, VIEW.height);
+    if (from !== 'pause') this.add.image(cx, VIEW.height / 2, `screen_${from}`).setDisplaySize(VIEW.width, VIEW.height);
     this.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0b0d18, 0.6).setOrigin(0);
     drawFrame(this.add.graphics(), cx - 280, 74, 560, 572);
     fit(this.add.text(cx, 134, tr('選擇語言'), { ...TEXT, fontSize: '44px', color: INK.gold }).setOrigin(0.5), 480);
@@ -21,7 +21,7 @@ export class LanguageScene extends Phaser.Scene {
       sfx('confirm');
       if (LANG_IDS[i] === lang()) { back(); return; }
       // 測試中的進度沒有存檔，只能回到封面
-      changeLang(LANG_IDS[i], from === 'pause' && !isTesting() ? 'world' : 'title');
+      changeLang(LANG_IDS[i], from === 'welcome' ? 'welcome' : from === 'pause' && !isTesting() ? 'world' : 'title');
     };
     let cursor = LANG_IDS.indexOf(lang());
     const highlight = addHighlight(this, 460, 54).setX(cx);

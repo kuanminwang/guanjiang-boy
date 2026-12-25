@@ -67,7 +67,7 @@ export async function initLang(): Promise<void> {
 }
 
 const RESUME = 'guanjiang-boy-resume';
-type Place = 'title' | 'world';
+type Place = 'welcome' | 'title' | 'world';
 /** 換語言要重新載入，載入後直接回到剛才的地方：封面，或存檔的進度 */
 export function changeLang(next: Lang, place: Place): void {
   try {

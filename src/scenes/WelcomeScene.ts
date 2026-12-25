@@ -1,10 +1,10 @@
 import Phaser from 'phaser';
-import { PLATE_RED, drawFrame, drawPlaque } from '../frame';
-import { lang, tr } from '../i18n';
+import { PLATE_RED, drawFrame, drawLabel, drawPlaque } from '../frame';
+import { LANGS, lang, tr } from '../i18n';
 import { INK, TEXT, VIEW, fit, uiCamera } from '../ui';
 
 /**
- * 進場頁：一眼看懂這是什麼遊戲，點任何地方或按任意鍵立刻開始。
+ * 進場頁：一眼看懂這是什麼遊戲，點任何地方或按任意鍵立刻開始；只有右上角是換語言。
  * 瀏覽器要等玩家有動作才准出聲，這一下也讓封面音樂能馬上響起。
  */
 export class WelcomeScene extends Phaser.Scene {
@@ -20,9 +20,22 @@ export class WelcomeScene extends Phaser.Scene {
     this.tweens.add({ targets: glow, alpha: { from: 0, to: 1 }, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.input.setDefaultCursor('pointer');
     const enter = () => { this.input.setDefaultCursor('default'); this.scene.start('title'); };
-    this.input.keyboard!.once('keydown', enter);
-    this.input.once('pointerdown', enter);
+    const talk = () => { this.input.setDefaultCursor('default'); this.scene.start('language', { from: 'welcome' }); };
+    const button = this.languageButton();
+    this.input.keyboard!.on('keydown', (e: KeyboardEvent) => { if (!e.repeat) (e.code === 'KeyL' ? talk : enter)(); });
+    this.input.on('pointerdown', (_: Phaser.Input.Pointer, over: unknown[]) => (over.includes(button) ? talk : enter)());
     this.cameras.main.fadeIn(300, 11, 13, 24);
+  }
+
+  /** 地球圖示加上目前的語言，看不懂畫面文字的人也認得出來 */
+  private languageButton(): Phaser.GameObjects.Zone {
+    const x = 1056, y = 18, w = 206, h = 56, cy = y + h / 2;
+    drawLabel(this.add.graphics(), x, y, w, h);
+    const globe = this.add.graphics({ x: x + 36, y: cy }).lineStyle(2.5, 0xf0bd4a, 1).strokeCircle(0, 0, 15).strokeEllipse(0, 0, 14, 30);
+    globe.lineBetween(-15, 0, 15, 0).lineBetween(-13, -7, 13, -7).lineBetween(-13, 7, 13, 7);
+    fit(this.add.text(x + 124, cy, LANGS[lang()], { ...TEXT, fontSize: '24px', color: INK.text }).setOrigin(0.5), 130);
+    // 感應範圍比框大一圈，手指比較好按
+    return this.add.zone(x - 12, 0, VIEW.width - x + 12, y + h + 14).setOrigin(0).setInteractive({ useHandCursor: true });
   }
 
   /** 圖上的中文字用面板蓋住，改放譯文 */
